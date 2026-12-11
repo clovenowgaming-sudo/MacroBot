@@ -14,9 +14,10 @@ jobs:
           submodules: recursive
 
       - name: Build mod
-        uses: geode-sdk/geode-build-action@main
+        uses: geode-sdk/build-geode-mod@main
         id: build
         with:
+          sdk: nightly
           target: Android64
           combine: true
 
