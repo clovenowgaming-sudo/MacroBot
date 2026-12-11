@@ -1,0 +1,45 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "version": "v1.0.0",
+    "tags": ["utility", "enhancement"],
+    "id": "vinz.macrobot",
+    "name": "MacroBot",
+    "developer": "vinz",
+    "description": "Record/replay macro (.gdr2), speedhack TPS, trajectory ringan buat hp low-end.",
+    "resources": {
+        "files": [
+            "resources/*.ttf",
+            "resources/*.zip"
+        ]
+    },
+    "settings": {
+        "gui_toggle": {
+            "type": "keybind",
+            "name": "Toggle MacroBot Menu",
+            "description": "Buka/tutup menu MacroBot",
+            "default": "B",
+            "category": "universal"
+        },
+        "frame_advance_toggle": {
+            "type": "keybind",
+            "name": "Toggle Frame Advance",
+            "description": "Nyalain/matiin mode frame-advance",
+            "default": "V",
+            "category": "universal"
+        },
+        "frame_advance_step": {
+            "type": "keybind",
+            "name": "Advance Frame",
+            "description": "Majuin satu frame (cuma jalan pas game di-pause/frame advance)",
+            "default": "C",
+            "category": "universal"
+        }
+    },
+    "early-load": true,
+    "links": {
+        "source": "https://github.com/vinz/MacroBot"
+    }
+}

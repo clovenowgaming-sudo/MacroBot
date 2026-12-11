@@ -1,0 +1,27 @@
+name: Build MacroBot
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Android64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build mod
+        uses: geode-sdk/geode-build-action@main
+        id: build
+        with:
+          target: Android64
+          combine: true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacroBot-android64
+          path: ${{ steps.build.outputs.build-output }}
