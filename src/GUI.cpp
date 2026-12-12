@@ -3,6 +3,7 @@
 #include "Replay.hpp"
 
 #include <Geode/modify/LoadingLayer.hpp>
+#include <Geode/modify/PauseLayer.hpp>
 
 using namespace geode::prelude;
 
@@ -186,5 +187,39 @@ class $modify(MBLoadingLayer, LoadingLayer) {
         });
 
         return LoadingLayer::init(fromReload);
+    }
+};
+
+// Keybind doang gak cukup di HP (gak ada keyboard fisik), jadi nambahin
+// tombol fisik di pause menu buat toggle menu MacroBot - biar bisa dipake
+// tanpa keyboard, sama kayak icon-icon mod lain yang nongol di pause menu.
+class $modify(MBPauseLayer, PauseLayer) {
+    void customSetup() {
+        PauseLayer::customSetup();
+
+        auto* spr = ButtonSprite::create("Bot", "bigFont.fnt", "GJ_button_04.png", 0.9f);
+        spr->setScale(0.65f);
+
+        auto* btn = CCMenuItemSpriteExtra::create(
+            spr, this, menu_selector(MBPauseLayer::onToggleMacroBot)
+        );
+        btn->setID("macrobot-toggle-button"_spr);
+
+        auto* menu = CCMenu::create();
+        menu->addChild(btn);
+        menu->setContentSize(btn->getContentSize());
+        menu->setAnchorPoint({0.5f, 0.5f});
+        menu->setID("macrobot-toggle-menu"_spr);
+
+        // taro di pojok kiri-bawah area pause menu, area yang biasanya kosong
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+        menu->setPosition({winSize.width * 0.5f - 200.f, winSize.height * 0.5f - 130.f});
+
+        this->addChild(menu, 100);
+    }
+
+    void onToggleMacroBot(CCObject*) {
+        GUI* gui = GUI::get();
+        gui->visible = !gui->visible;
     }
 };
