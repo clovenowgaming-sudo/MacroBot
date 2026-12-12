@@ -53,7 +53,6 @@ bool TrajectoryManager::isCollidable(GameObject* obj) {
     // yang perlu disesuaikan pas ketemu error compile.
     switch (obj->m_objectType) {
         case GameObjectType::Solid:
-        case GameObjectType::InvertedSolid:
         case GameObjectType::Hazard:
             return true;
         default:
@@ -78,9 +77,8 @@ void TrajectoryManager::refreshNearbyObjects(GJBaseGameLayer* bgl, CCPoint const
     auto* children = bgl->m_objectLayer->getChildren();
     if (!children) return;
 
-    CCObject* child;
-    CCARRAY_FOREACH(children, child) {
-        auto* obj = typeinfo_cast<GameObject*>(child);
+    // CCARRAY_FOREACH udah dihapus di Geode v5+, ganti CCArrayExt
+    for (auto* obj : CCArrayExt<GameObject*>(children)) {
         if (!obj) continue;
         if (!isCollidable(obj)) continue;
 
