@@ -1,6 +1,8 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <Geode/utils/file.hpp>
 #include <gdr/gdr.hpp>
+#include <asp/fs/std.hpp>
 #include <filesystem>
 #include <algorithm>
 #include <utility>
@@ -19,23 +21,17 @@ public:
 
     MacroReplay() : Replay("MacroBot", 1) {}
 
-    // Geode v6 ganti Mod::getSaveDir() jadi asp::fs::Path (bukan
-    // std::filesystem::path lagi). gdr2 (library pihak ketiga yang kita
-    // vendor) masih minta std::filesystem::path, jadi kita jembatanin lewat
-    // Path::toStdPath() di satu titik ini aja - sisanya kode tetep pakai
-    // std::filesystem::path seperti biasa.
     static std::filesystem::path replaysDir() {
-        asp::fs::Path dir = Mod::get()->getSaveDir() / "replays";
+        std::filesystem::path dir = Mod::get()->getSaveDir().toStdPath() / "replays";
 
-        if (asp::fs::createDirAll(dir).isErr()) {
+        auto res = geode::utils::file::createDirectoryAll(dir);
+        if (res.isErr()) {
             log::warn("Gagal bikin folder replays (mungkin udah ada, aman diabaikan)");
         }
 
-        return dir.toStdPath();
+        return dir;
     }
 
-    // Catatan: ekstensi .gdr2 dipakai sesuai rekomendasi resmi GDReplayFormat
-    // buat bedain dari file .gdr lama (format v1).
     geode::Result<> saveToFile(std::string const& name) {
         fileName = name;
 
@@ -59,7 +55,6 @@ public:
     static geode::Result<MacroReplay*> loadFromFile(std::string const& name) {
         auto path = replaysDir() / (name + ".gdr2");
         if (!std::filesystem::exists(path)) {
-            // kalau user udah nulis sendiri nama + ekstensinya
             auto alt = replaysDir() / name;
             if (!std::filesystem::exists(alt)) {
                 return geode::Err("File replay '" + name + "' gak ketemu di folder replays");
