@@ -19,11 +19,19 @@ public:
 
     MacroReplay() : Replay("MacroBot", 1) {}
 
+    // Geode v6 ganti Mod::getSaveDir() jadi asp::fs::Path (bukan
+    // std::filesystem::path lagi). gdr2 (library pihak ketiga yang kita
+    // vendor) masih minta std::filesystem::path, jadi kita jembatanin lewat
+    // Path::toStdPath() di satu titik ini aja - sisanya kode tetep pakai
+    // std::filesystem::path seperti biasa.
     static std::filesystem::path replaysDir() {
-        auto dir = Mod::get()->getSaveDir() / "replays";
-        std::error_code ec;
-        std::filesystem::create_directories(dir, ec);
-        return dir;
+        asp::fs::Path dir = Mod::get()->getSaveDir() / "replays";
+
+        if (asp::fs::createDirAll(dir).isErr()) {
+            log::warn("Gagal bikin folder replays (mungkin udah ada, aman diabaikan)");
+        }
+
+        return dir.toStdPath();
     }
 
     // Catatan: ekstensi .gdr2 dipakai sesuai rekomendasi resmi GDReplayFormat

@@ -130,7 +130,9 @@ void GUI::renderReplayPanel() {
     }
 
     if (ImGui::Button("Buka folder replays")) {
-        utils::file::openFolder(MacroReplay::replaysDir());
+        // openFolder minta asp::fs::PathView, replaysDir() balikin std::filesystem::path
+        // (karena dipakai juga sama gdr2), jadi di-convert dulu di sini
+        utils::file::openFolder(asp::fs::Path::fromStdPath(MacroReplay::replaysDir()));
     }
 
     if (g_statusMsg[0] != '\0') {
