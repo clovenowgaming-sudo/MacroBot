@@ -183,8 +183,8 @@ void TrajectoryManager::recalc(GJBaseGameLayer* bgl) {
 }
 
 class $modify(TBPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* lvl, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(lvl, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* lvl, bool dontCreateObjects) {
+        if (!PlayLayer::init(lvl, dontCreateObjects)) return false;
         TrajectoryManager::get()->setup(this);
         return true;
     }

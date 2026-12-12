@@ -19,14 +19,14 @@ class $modify(MBRecordGJBGL, GJBaseGameLayer) {
 };
 
 class $modify(MBRecordPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* lvl, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* lvl, bool dontCreateObjects) {
         MacroBot* mgr = MacroBot::get();
 
         if (mgr->state == kRecording) {
             mgr->createNewReplay(lvl);
         }
 
-        return PlayLayer::init(lvl, useReplay, dontCreateObjects);
+        return PlayLayer::init(lvl, dontCreateObjects);
     }
 
     void resetLevel() {

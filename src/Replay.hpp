@@ -22,14 +22,19 @@ public:
     MacroReplay() : Replay("MacroBot", 1) {}
 
     static std::filesystem::path replaysDir() {
-        std::filesystem::path dir = Mod::get()->getSaveDir().toStdPath() / "replays";
+        asp::fs::Path dir = Mod::get()->getSaveDir() / "replays";
 
-        auto res = geode::utils::file::createDirectoryAll(dir);
-        if (res.isErr()) {
+        auto mkRes = geode::utils::file::createDirectoryAll(dir);
+        if (mkRes.isErr()) {
             log::warn("Gagal bikin folder replays (mungkin udah ada, aman diabaikan)");
         }
 
-        return dir;
+        auto stdRes = dir.toStdPath();
+        if (stdRes.isErr()) {
+            log::error("Gagal convert path folder replays");
+            return std::filesystem::temp_directory_path() / "MacroBot-replays";
+        }
+        return stdRes.unwrap();
     }
 
     geode::Result<> saveToFile(std::string const& name) {
